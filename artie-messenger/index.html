@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ARTIE Messenger</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: Arial; background: #f0f2f5; margin: 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .logo { display: flex; align-items: center; gap: 15px; }
+        .logo i { color: #1877F2; font-size: 32px; }
+        .logo h1 { margin: 0; color: #1877F2; }
+        .hero { display: flex; gap: 40px; margin: 40px 0; }
+        .hero-text { flex: 1; }
+        .hero-text h2 { font-size: 48px; color: #1C1E21; }
+        .features { margin: 30px 0; }
+        .feature { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+        .buttons { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { padding: 15px 30px; border-radius: 8px; border: none; font-size: 16px; cursor: pointer; }
+        .btn-primary { background: #1877F2; color: white; }
+        .btn-secondary { background: #E7F3FF; color: #1877F2; }
+        .status { background: white; padding: 20px; border-radius: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <h1>ARTIE Messenger</h1>
+            </div>
+        </header>
+        
+        <div class="hero">
+            <div class="hero-text">
+                <h2>Новая эра общения</h2>
+                <p>Быстрый и современный мессенджер</p>
+                
+                <div class="features">
+                    <div class="feature"><i class="fas fa-bolt" style="color:#1877F2"></i> Мгновенные сообщения</div>
+                    <div class="feature"><i class="fas fa-user-friends" style="color:#1877F2"></i> Друзья онлайн</div>
+                    <div class="feature"><i class="fas fa-shield-alt" style="color:#1877F2"></i> Безопасно</div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='chat.html'">
+                        <i class="fas fa-comment-dots"></i> Начать чат
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='admin-auth.html'">
+                        <i class="fas fa-crown"></i> Админ-панель
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status" id="status">
+            <h3>Статус системы</h3>
+            <div id="stats">Загрузка...</div>
+        </div>
+    </div>
+    
+    <script>
+        fetch('/api/stats')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('stats').innerHTML = 
+                    Онлайн: ${data.stats.onlineNow} пользователей<br>
+                    Всего сообщений: ${data.stats.totalMessages}<br>
+                    Всего пользователей: ${data.stats.totalUsers}
+                ;
+            });
+    </script>
+</body>
+</html>
